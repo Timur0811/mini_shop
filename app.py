@@ -1,17 +1,17 @@
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request , redirect
 import sqlite3
 def connect_db():
     db = sqlite3.connect('my_db.db')
     return db
 db = connect_db()
-db.execute('''
-CREATE TABLE IF NOT EXISTS product(
-id INTEGER PRIMARY KEY AUTOINCREMENT,
-name TEXT NOT NULL,
-price INTEGER NOT NULL,
-desc TEXT NOT NULL,
-image TEXT NOT NULL)
-''')
+# db.execute('''
+# CREATE TABLE IF NOT EXISTS product(
+# id INTEGER PRIMARY KEY AUTOINCREMENT,
+# name TEXT NOT NULL,
+# price INTEGER NOT NULL,
+# desc TEXT NOT NULL,
+# image TEXT NOT NULL)
+# ''')
 
 def add_to_db(name, price, desc, image):
     cursor = db.cursor()
@@ -35,9 +35,16 @@ def homepage():
 def aboutpage():
     return render_template('about.html' ,)
 
-@app.route('/add_product')
+@app.route('/add_product', methods=['GET', 'POST'])
 def add_pr():
-    return render_template('add_product.html')
+    if request.method == 'POST':
+        name = request.form.get('name')
+        price = request.form.get('price')
+        desc = request.form.get('description')
+        image = request.files.get('image')
+        add_to_db(name=name, price=price, desc=desc, image=image)
+        return redirect('/')
+    return render_template('add.html')
 
 
 
