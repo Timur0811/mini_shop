@@ -1,4 +1,6 @@
 from flask import Flask, render_template, request , redirect
+import os
+from werkzeug.utils import secure_filename
 import sqlite3
 def connect_db():
     db = sqlite3.connect('my_db.db')
@@ -14,9 +16,12 @@ db = connect_db()
 # ''')
 
 def add_to_db(name, price, desc, image):
-    cursor = db.cursor()
-    cursor.execute('''INSERT INTO product(name, price, desc, image) VALUES(?, ?, ?, ?)''', (name, price, desc, image))
-    db.commit()
+    cursor = connect_db()
+    cursor.execute('''
+    INSERT INTO product(name, price, desc, image)
+    VALUES(?, ?, ?, ?)
+    ''', (name, price, desc, image))
+    cursor.commit()
 
 
 
@@ -28,6 +33,7 @@ app = Flask(__name__)
 
 @app.route('/')
 def homepage():
+
     return render_template('homepage.html')
 
 
@@ -42,7 +48,14 @@ def add_pr():
         price = request.form.get('price')
         desc = request.form.get('description')
         image = request.files.get('image')
-        add_to_db(name=name, price=price, desc=desc, image=image)
+        filename = secure_filename(image.filename)
+
+        image_path = os.path.join('static/images', filename)
+
+        image.save(image_path)
+
+        print(name,price,image)
+        add_to_db(name=name, price=price, desc=desc, image=filename)
         return redirect('/')
     return render_template('add.html')
 
