@@ -7,5 +7,16 @@
 </head>
 <body>
     <h1>bul mini shop</h1>
+
+    <a href="/add_product">Mahsulot qo'shish</a>
+
+    {% for product in products %}
+  <div>
+    <img src="{{ url_for('static', filename='images/' + product['image']) }}" width="150">
+    <h3>{{ product['name'] }}</h3>
+    <p>{{ product['price'] }} so'm</p>
+    <p>{{ product['desc'] }}</p>
+  </div>
+{% endfor %}
 </body>
 </html>

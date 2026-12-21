@@ -33,8 +33,15 @@ app = Flask(__name__)
 
 @app.route('/')
 def homepage():
+    db = connect_db()
+    db.row_factory = sqlite3.Row
+    products = db.execute('SELECT * FROM product').fetchall()
+    db.close()
 
-    return render_template('homepage.html')
+    return render_template('homepage.html', products=products)
+
+
+
 
 
 @app.route('/about')
