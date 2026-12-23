@@ -1,23 +1,145 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="uz">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>Mahsulot qo'shish - Mini Shop</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: grid;
+            place-items: center;
+            padding: 24px;
+            font-family: Arial, Helvetica, sans-serif;
+            color: #172033;
+            background: linear-gradient(135deg, #eef2ff, #f8fafc);
+        }
+
+        .card {
+            width: min(520px, 100%);
+            padding: 34px;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 18px 45px rgba(24, 39, 75, 0.12);
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 32px;
+        }
+
+        .intro {
+            margin: 0 0 28px;
+            color: #64748b;
+            line-height: 1.5;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        input[type="text"],
+        input[type="file"] {
+            width: 100%;
+            margin-bottom: 20px;
+            padding: 13px 14px;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            font: inherit;
+            background: #ffffff;
+        }
+
+        input[type="text"]:focus {
+            outline: none;
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.15);
+        }
+
+        input[type="file"] {
+            padding: 10px;
+            cursor: pointer;
+        }
+
+        .actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 8px;
+        }
+
+        button,
+        .back-link {
+            flex: 1;
+            padding: 13px 18px;
+            border-radius: 10px;
+            font: inherit;
+            font-weight: 700;
+            text-align: center;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        button {
+            border: 0;
+            color: #ffffff;
+            background: #4f46e5;
+        }
+
+        button:hover {
+            background: #4338ca;
+        }
+
+        .back-link {
+            border: 1px solid #cbd5e1;
+            color: #475569;
+            background: #ffffff;
+        }
+
+        .back-link:hover {
+            background: #f8fafc;
+        }
+
+        @media (max-width: 520px) {
+            .card {
+                padding: 24px;
+            }
+
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
 </head>
 <body>
-    <form  method="post" enctype="multipart/form-data">
-        <input type="text"  name="name">
-        <br><br>
-        <input type="text" name="price">
-        <br><br>
-        <input type="text" name="description">
-        <br><br>
-        <input type="file" name="image">
-        <br><br>
-        <input type="submit">
+    <main class="card">
+        <h1>Mahsulot qo'shish</h1>
+        <p class="intro">Yangi mahsulot haqida ma'lumotlarni kiriting.</p>
 
+        <form method="post" enctype="multipart/form-data">
+            <label for="name">Mahsulot nomi</label>
+            <input id="name" type="text" name="name" placeholder="Masalan: Telefon" required>
 
+            <label for="price">Narxi</label>
+            <input id="price" type="text" name="price" placeholder="Masalan: 150000" required>
 
+            <label for="description">Ta'rif</label>
+            <input id="description" type="text" name="description" placeholder="Mahsulot haqida qisqacha" required>
+
+            <label for="image">Rasm</label>
+            <input id="image" type="file" name="image" accept="image/*" required>
+
+            <div class="actions">
+                <a class="back-link" href="/">Orqaga</a>
+                <button type="submit">Saqlash</button>
+            </div>
+        </form>
+    </main>
 </body>
 </html>
